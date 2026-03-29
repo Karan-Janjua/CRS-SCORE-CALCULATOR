@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- Hi, My name is Karandeep Singh and 
+this is my Demo project which Calculates the CRS Score. -->
+
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Canadian PR CRS Points Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>🍁 Canadian PR CRS Calculator</h1>
+      <p>Calculate your Express Entry Comprehensive Ranking System score instantly</p>
+    </div>
+
+    <div class="section">
+      <h2>Core Factors</h2>
+      <div class="grid">
+
+        <div class="field">
+          <label>Age</label>
+          <select id="age">
+            <option value="0">Under 18</option>
+            <option value="99">18–19</option>
+            <option value="105">20–29</option>
+            <option value="110">30–34</option>
+            <option value="105">35</option>
+            <option value="99">36</option>
+            <option value="91">37</option>
+            <option value="83">38</option>
+            <option value="75">39</option>
+            <option value="66">40</option>
+            <option value="57">41</option>
+            <option value="48">42</option>
+            <option value="38">43</option>
+            <option value="28">44</option>
+            <option value="0">45 or older</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Education Level</label>
+          <select id="edu">
+            <option value="0">Less than secondary school</option>
+            <option value="28">Secondary school diploma</option>
+            <option value="84">One-year degree or diploma</option>
+            <option value="91">Two-year diploma</option>
+            <option value="112">Bachelor's degree</option>
+            <option value="119">Two or more degrees (one 3+ yrs)</option>
+            <option value="126">Master's or professional degree</option>
+            <option value="140">PhD</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>First Official Language (CLB Level)</label>
+          <select id="lang1">
+            <option value="0">CLB 3 or less</option>
+            <option value="6">CLB 4</option>
+            <option value="8">CLB 5</option>
+            <option value="16">CLB 6</option>
+            <option value="22">CLB 7</option>
+            <option value="28">CLB 8</option>
+            <option value="34">CLB 9</option>
+            <option value="34">CLB 10 or higher</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Second Official Language (CLB Level)</label>
+          <select id="lang2">
+            <option value="0">None or CLB 4 or less</option>
+            <option value="1">CLB 5 or 6</option>
+            <option value="3">CLB 7 or 8</option>
+            <option value="6">CLB 9 or higher</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Canadian Work Experience</label>
+          <select id="canwork">
+            <option value="0">None</option>
+            <option value="40">1 year</option>
+            <option value="53">2 to 3 years</option>
+            <option value="64">4 to 5 years</option>
+            <option value="72">5 or more years</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Foreign Work Experience</label>
+          <select id="forwork">
+            <option value="0">None or less than 1 year</option>
+            <option value="13">1 to 2 years</option>
+            <option value="25">3 or more years</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Additional Points</h2>
+      <div class="grid">
+
+        <div class="field">
+          <label>Provincial Nomination (PNP)</label>
+          <select id="pnp">
+            <option value="0">No</option>
+            <option value="600">Yes</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Valid Canadian Job Offer</label>
+          <select id="joboffer">
+            <option value="0">No</option>
+            <option value="50">Yes — NOC B, C, or D</option>
+            <option value="200">Yes — NOC 00 (Senior Manager)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Sibling in Canada (PR or Citizen)</label>
+          <select id="sibling">
+            <option value="0">No</option>
+            <option value="15">Yes</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Canadian Post-Secondary Education</label>
+          <select id="canedu">
+            <option value="0">No Canadian education</option>
+            <option value="15">1 or 2 year program</option>
+            <option value="30">3 or more year program</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <button onclick="calculate()" class="btn">Calculate My CRS Score</button>
+
+    <div class="result" id="result" style="display:none;">
+
+      <div class="score-box">
+        <div class="score-number" id="totalScore">0</div>
+        <div class="score-label">Your CRS Score <span>out of 1,200</span></div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="breakdown">
+        <h2>Score Breakdown</h2>
+        <div class="breakdown-grid">
+          <div class="breakdown-item">
+            <div class="breakdown-value" id="bAge">0</div>
+            <div class="breakdown-label">Age</div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-value" id="bEdu">0</div>
+            <div class="breakdown-label">Education</div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-value" id="bLang">0</div>
+            <div class="breakdown-label">Language</div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-value" id="bWork">0</div>
+            <div class="breakdown-label">Work Experience</div>
+          </div>
+          <div class="breakdown-item">
+            <div class="breakdown-value" id="bExtra">0</div>
+            <div class="breakdown-label">Additional Points</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="advice-box" id="adviceBox">
+        <h3 id="adviceTitle"></h3>
+        <p id="adviceText"></p>
+        <ul id="adviceTips"></ul>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
